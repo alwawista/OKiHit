@@ -1,0 +1,28 @@
+# Production overlay: host nginx handles HTTPS (ports 80/443).
+# API is bound to localhost:8000 for nginx reverse proxy.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+
+services:
+  tor:
+    build:
+      context: .
+      dockerfile: Dockerfile.tor
+    restart: unless-stopped
+
+  api:
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      # Outbound Telegram Bot API via Tor (api.telegram.org often blocked on RU VPS).
+      TELEGRAM_PROXY_URL: ${TELEGRAM_PROXY_URL:-socks5://tor:9050}
+    depends_on:
+      tor:
+        condition: service_started
+
+  worker:
+    environment:
+      # Worker sends MP3 to Telegram after generation — needs the same proxy as api.
+      TELEGRAM_PROXY_URL: ${TELEGRAM_PROXY_URL:-socks5://tor:9050}
+    depends_on:
+      tor:
+        condition: service_started

@@ -1,0 +1,10 @@
+# Скопируйте в %USERPROFILE%\.ssh\config (Windows) или ~/.ssh/config (Linux/macOS)
+# Замените YOUR_VPS_HOST и YOUR_VPS_IP на свои значения.
+
+Host YOUR_VPS_HOST
+    HostName YOUR_VPS_IP
+    User root
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 60
+    ServerAliveCountMax 5

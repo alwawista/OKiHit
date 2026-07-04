@@ -1,0 +1,10 @@
+.env
+deploy/local.config.ps1
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+storage/songs/*
+!storage/songs/.gitkeep
+tor-cache.tgz

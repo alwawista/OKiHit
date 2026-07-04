@@ -1,0 +1,6 @@
+# Copy to deploy/local.config.ps1 (gitignored) and fill in your values.
+# Loaded automatically by deploy-from-local.ps1 and setup-ssh-key.ps1.
+
+$script:OKIHIT_DEPLOY_HOST = "YOUR_VPS_HOST"   # SSH config Host alias
+$script:OKIHIT_REMOTE_USER = "root"
+$script:OKIHIT_REMOTE_PATH = "/opt/okihit"

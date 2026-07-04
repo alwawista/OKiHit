@@ -1,0 +1,83 @@
+APP_ENV=local
+APP_BASE_URL=http://localhost:8000
+APP_DOMAIN=your-domain.com
+SECRET_KEY=change_me_secret_key
+ADMIN_TOKEN=change_me_admin_token
+WEB_HOST=0.0.0.0
+WEB_PORT=8000
+# Host port for Docker Compose (api service). Change if 8888 is taken.
+HOST_WEB_PORT=8888
+
+# PostgreSQL
+DATABASE_URL=postgresql+asyncpg://okihit:change_me_strong_password@postgres:5432/okihit
+POSTGRES_USER=okihit
+POSTGRES_PASSWORD=change_me_strong_password
+POSTGRES_DB=okihit
+
+# Redis / ARQ
+REDIS_URL=redis://localhost:6379/0
+
+# Docker Compose overrides DATABASE_URL and REDIS_URL to postgres/redis service names.
+# Keep localhost values for local (non-Docker) runs.
+
+# Telegram bot (orders + MP3 delivery)
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_WEBHOOK_SECRET=
+TELEGRAM_BOT_USERNAME=your_bot
+# Optional SOCKS/HTTP proxy for outbound Bot API (e.g. socks5://127.0.0.1:9050 or socks5://tor:9050 in Docker prod).
+TELEGRAM_PROXY_URL=
+
+# Odnoklassniki / OK bot
+OK_GROUP_ID=
+OK_APPLICATION_ID=
+OK_APPLICATION_KEY=
+OK_APPLICATION_SECRET_KEY=
+OK_ACCESS_TOKEN=
+OK_WEBHOOK_SECRET=
+OK_WEBHOOK_URL=https://your-domain.com/ok/callback?secret=change_me_ok_webhook_secret
+OK_API_BASE_URL=https://api.ok.ru/fb.do
+OK_OAUTH_REDIRECT_URL=https://your-domain.com/ok/oauth/callback
+OK_BIRTHDAY_SCAN_HOUR=9
+
+# VK community bot (Callback API)
+VK_GROUP_ID=
+VK_ACCESS_TOKEN=
+VK_SECRET_KEY=
+VK_CONFIRMATION_TOKEN=
+VK_API_VERSION=5.199
+VK_OAUTH_REDIRECT_URL=https://your-domain.com/vk/oauth/callback
+
+# YuMoney (legacy quickpay labels: ok:user_id:pack_id[:order_id])
+YOOMONEY_WALLET=
+YOOMONEY_NOTIFICATION_SECRET=
+YOOMONEY_SUCCESS_URL=https://your-domain.com/payment/success
+
+# YooKassa
+YOOKASSA_SHOP_ID=
+YOOKASSA_SECRET_KEY=
+YOOKASSA_RETURN_URL=https://your-domain.com/payment/success
+YOOKASSA_WEBHOOK_URL=https://your-domain.com/payments/yookassa/notify
+
+# Product
+SONG_STORAGE_PATH=./storage/songs
+REFERRAL_REWARD_RUB=100
+REFERRAL_REWARD_HOLD_DAYS=7
+REFERRAL_MIN_PAYOUT_RUB=500
+REFERRAL_MONTHLY_REWARD_LIMIT=30
+
+# AI
+YANDEX_FOLDER_ID=
+YANDEX_API_KEY=
+YANDEX_GPT_MODEL=yandexgpt/latest
+
+# Suno V5.5 (GenAPI) — https://gen-api.ru/model/suno/api
+GEN_API_KEY=
+GEN_API_BASE_URL=https://api.gen-api.ru/api/v1
+SUNO_NETWORK_ID=suno
+SUNO_MODEL=v5.5
+
+# Legal
+PROVIDER_NAME=
+PROVIDER_INN=
+OFFER_URL=https://your-domain.com/legal/offer.html
+PRIVACY_POLICY_URL=https://your-domain.com/legal/privacy.html
